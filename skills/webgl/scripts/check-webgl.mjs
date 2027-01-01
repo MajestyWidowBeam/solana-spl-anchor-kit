@@ -4,6 +4,7 @@
 // Repository Baseline Suite: MajestyWidowBeam/solana-spl-anchor-kit (edition bbbbf7620c9e)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "webgl";
 const SKILL_TITLE = "WebGL";

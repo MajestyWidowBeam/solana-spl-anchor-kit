@@ -4,6 +4,7 @@
 // Repository Baseline Suite: MajestyWidowBeam/solana-spl-anchor-kit (edition 54d199050ca9)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "solana";
 const SKILL_TITLE = "Solana";

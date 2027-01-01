@@ -4,6 +4,7 @@
 // Repository Baseline Suite: MajestyWidowBeam/solana-spl-anchor-kit (edition 1896f3821e62)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "security-kit";
 const SKILL_TITLE = "Security Kit";

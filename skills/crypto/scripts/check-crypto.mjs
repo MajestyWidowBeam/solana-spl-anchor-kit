@@ -4,6 +4,7 @@
 // Repository Baseline Suite: MajestyWidowBeam/solana-spl-anchor-kit (edition 4522cd2bb8a5)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "crypto";
 const SKILL_TITLE = "Crypto";
