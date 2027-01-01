@@ -4,7 +4,7 @@ description: "Production end-to-end type-safe API architecture with tRPC v11 and
 license: MIT
 metadata:
   category: "Fullstack Typescript Web"
-  version: "1.8.6"
+  version: "2.4.0"
 ---
 
 # tRPC Next.js
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing session authentication, tenant authorization, and Zod input validation via reusable tRPC middleware
 - Eliminating duplicate client waterfalls by prefetching queries on the server with React `cache()` and `HydrateClient`
 - Standardizing `TRPCError` status mapping, `superjson` serialization, and cursor-based pagination
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-trpc-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, or `.cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `st
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
-  version: "1.8.6"
+  version: "2.4.0"
 ---
 
 # WebGL
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Reducing draw-call overhead using `drawElementsInstanced`, `vertexAttribDivisor`, and `std140` UBOs
 - Preventing GPU memory leaks, precision artifacts on mobile GPUs, and broken canvases after `webglcontextlost`
 - Fixing washed-out gamma, non-uniform scale normal distortion, or framebuffer completeness errors in WebGL2
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-webgl.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/webgl/scripts/check-webgl.mjs --json || node .claude/skills/webgl/scripts/check-webgl.mjs --json || node .cursor/skills/webgl/scripts/check-webgl.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/webgl/scripts/check-webgl.mjs`, `.claude/skills/webgl/scripts/check-webgl.mjs`, or `.cursor/skills/webgl/scripts/check-webgl.mjs`.)*
 
 ## Architecture & Implementation Rules
 
