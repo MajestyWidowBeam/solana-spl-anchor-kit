@@ -16,10 +16,10 @@ Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webgl.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/webgl/scripts/check-webgl.mjs --json || node "$HOME/.agents/skills/webgl/scripts/check-webgl.mjs" --json || node "%USERPROFILE%/.agents/skills/webgl/scripts/check-webgl.mjs" --json || node .claude/skills/webgl/scripts/check-webgl.mjs --json || node .cursor/skills/webgl/scripts/check-webgl.mjs --json
+node .agents/skills/webgl/scripts/check-webgl.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/webgl/scripts/check-webgl.mjs`, `.claude/skills/webgl/scripts/check-webgl.mjs`, `.cursor/skills/webgl/scripts/check-webgl.mjs` and global `-g` installs at `~/.agents/skills/webgl/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/webgl/scripts/check-webgl.mjs --json` or `node .cursor/skills/webgl/scripts/check-webgl.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-webgl.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

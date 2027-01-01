@@ -16,10 +16,10 @@ Production video shot-boundary and scene-cut detection using streaming FFmpeg `s
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-video-scene-detection.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json || node "$HOME/.agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs" --json || node "%USERPROFILE%/.agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs" --json || node .claude/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json || node .cursor/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json
+node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs`, `.claude/skills/video-scene-detection/scripts/check-video-scene-detection.mjs`, `.cursor/skills/video-scene-detection/scripts/check-video-scene-detection.mjs` and global `-g` installs at `~/.agents/skills/video-scene-detection/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json` or `node .cursor/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-video-scene-detection.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

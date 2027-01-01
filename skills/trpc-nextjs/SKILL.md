@@ -16,10 +16,10 @@ Production end-to-end type-safe API architecture with tRPC v11 and Next.js App R
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node "$HOME/.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs" --json || node "%USERPROFILE%/.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs" --json || node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
+node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs` and global `-g` installs at `~/.agents/skills/trpc-nextjs/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` or `node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-trpc-nextjs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
