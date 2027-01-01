@@ -11,6 +11,16 @@ metadata:
 
 Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-security-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/security-kit/scripts/check-security-kit.mjs --json || node "$HOME/.agents/skills/security-kit/scripts/check-security-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/security-kit/scripts/check-security-kit.mjs" --json || node .claude/skills/security-kit/scripts/check-security-kit.mjs --json || node .cursor/skills/security-kit/scripts/check-security-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/security-kit/scripts/check-security-kit.mjs`, `.claude/skills/security-kit/scripts/check-security-kit.mjs`, `.cursor/skills/security-kit/scripts/check-security-kit.mjs` and global `-g` installs at `~/.agents/skills/security-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Validating inbound webhook HMAC-SHA256 signatures with `hmac.compare_digest` and anti-replay timestamp windows
 - Enforcing HTTPS-only egress schemes, allowlisted ports, and redirect-hop re-validation on server HTTP clients
 - Replacing naive hostname substring checks with strict `socket.getaddrinfo` + `ipaddress.is_global` filtering
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-security-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/security-kit/scripts/check-security-kit.mjs --json || node .claude/skills/security-kit/scripts/check-security-kit.mjs --json || node .cursor/skills/security-kit/scripts/check-security-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/security-kit/scripts/check-security-kit.mjs`, `.claude/skills/security-kit/scripts/check-security-kit.mjs`, or `.cursor/skills/security-kit/scripts/check-security-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

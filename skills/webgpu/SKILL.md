@@ -11,6 +11,16 @@ metadata:
 
 Production WebGPU and WGSL compute/render pipeline patterns covering workgroup shared memory, uniform-control-flow barriers, 16-byte struct alignment, and device-loss recovery.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webgpu.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/webgpu/scripts/check-webgpu.mjs --json || node "$HOME/.agents/skills/webgpu/scripts/check-webgpu.mjs" --json || node "%USERPROFILE%/.agents/skills/webgpu/scripts/check-webgpu.mjs" --json || node .claude/skills/webgpu/scripts/check-webgpu.mjs --json || node .cursor/skills/webgpu/scripts/check-webgpu.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/webgpu/scripts/check-webgpu.mjs`, `.claude/skills/webgpu/scripts/check-webgpu.mjs`, `.cursor/skills/webgpu/scripts/check-webgpu.mjs` and global `-g` installs at `~/.agents/skills/webgpu/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Debugging WebGPU validation errors around `var<uniform>` 16-byte alignment, bind group layouts, or buffer usage flags
 - Optimizing GPU dispatch occupancy, coalesced storage-buffer reads, and staged CPU readbacks (`MAP_READ`)
 - Handling WebGPU adapter limits, `device.lost` recovery, and explicit `GPUBuffer`/`GPUTexture` destruction
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-webgpu.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/webgpu/scripts/check-webgpu.mjs --json || node .claude/skills/webgpu/scripts/check-webgpu.mjs --json || node .cursor/skills/webgpu/scripts/check-webgpu.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/webgpu/scripts/check-webgpu.mjs`, `.claude/skills/webgpu/scripts/check-webgpu.mjs`, or `.cursor/skills/webgpu/scripts/check-webgpu.mjs`.)*
 
 ## Architecture & Implementation Rules
 

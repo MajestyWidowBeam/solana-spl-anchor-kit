@@ -11,6 +11,16 @@ metadata:
 
 Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-tokens rotation.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-oauth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/oauth/scripts/check-oauth.mjs --json || node "$HOME/.agents/skills/oauth/scripts/check-oauth.mjs" --json || node "%USERPROFILE%/.agents/skills/oauth/scripts/check-oauth.mjs" --json || node .claude/skills/oauth/scripts/check-oauth.mjs --json || node .cursor/skills/oauth/scripts/check-oauth.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/oauth/scripts/check-oauth.mjs`, `.claude/skills/oauth/scripts/check-oauth.mjs`, `.cursor/skills/oauth/scripts/check-oauth.mjs` and global `-g` installs at `~/.agents/skills/oauth/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Hardening OAuth callback handlers against CSRF, authorization-code injection, and mix-up attacks
 - Validating OIDC ID tokens against cached JWKS keys with strict `iss`, `aud`, `exp`, and `nonce` checks
 - Designing refresh-tokens rotation with replay detection and secure HttpOnly session cookies
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-oauth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/oauth/scripts/check-oauth.mjs --json || node .claude/skills/oauth/scripts/check-oauth.mjs --json || node .cursor/skills/oauth/scripts/check-oauth.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/oauth/scripts/check-oauth.mjs`, `.claude/skills/oauth/scripts/check-oauth.mjs`, or `.cursor/skills/oauth/scripts/check-oauth.mjs`.)*
 
 ## Architecture & Implementation Rules
 

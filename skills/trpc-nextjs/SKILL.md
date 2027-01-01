@@ -11,6 +11,16 @@ metadata:
 
 Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node "$HOME/.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs" --json || node "%USERPROFILE%/.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs" --json || node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs` and global `-g` installs at `~/.agents/skills/trpc-nextjs/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing session authentication, tenant authorization, and Zod input validation via reusable tRPC middleware
 - Eliminating duplicate client waterfalls by prefetching queries on the server with React `cache()` and `HydrateClient`
 - Standardizing `TRPCError` status mapping, `superjson` serialization, and cursor-based pagination
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-trpc-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json || node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, or `.cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`.)*
 
 ## Architecture & Implementation Rules
 
