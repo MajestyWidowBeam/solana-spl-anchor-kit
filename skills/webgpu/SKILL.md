@@ -4,7 +4,7 @@ description: "Production WebGPU and WGSL compute/render pipeline patterns coveri
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # WebGPU

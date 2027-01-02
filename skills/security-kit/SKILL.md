@@ -4,7 +4,7 @@ description: "Production application security kit implementing DNS-resolved SSRF
 license: MIT
 metadata:
   category: "Application Security & Hardening"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Security Kit

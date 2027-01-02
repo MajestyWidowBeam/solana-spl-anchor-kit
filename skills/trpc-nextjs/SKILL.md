@@ -4,7 +4,7 @@ description: "Production end-to-end type-safe API architecture with tRPC v11 and
 license: MIT
 metadata:
   category: "Fullstack Typescript Web"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # tRPC Next.js

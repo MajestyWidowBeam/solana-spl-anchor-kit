@@ -4,7 +4,7 @@ description: "Production video shot-boundary and scene-cut detection using strea
 license: MIT
 metadata:
   category: "Video Analysis And Editing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Video Scene Detection

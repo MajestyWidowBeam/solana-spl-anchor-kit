@@ -1,13 +1,13 @@
 {
   "name": "@majestywidowbeam/solana-spl-anchor-kit",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (anchor, solana, rust, web3, crypto).",
   "scripts": {
-    "postinstall": "node skills/anchor/scripts/check-anchor.mjs --json",
-    "prepare": "node skills/anchor/scripts/check-anchor.mjs --json",
     "check": "node skills/anchor/scripts/check-anchor.mjs --json",
+    "check:strict": "node skills/anchor/scripts/check-anchor.mjs --strict",
     "test": "node skills/anchor/scripts/check-anchor.mjs --json"
   }
 }

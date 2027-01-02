@@ -4,7 +4,7 @@ description: "Production OAuth 2.1 and OpenID Connect authentication patterns co
 license: MIT
 metadata:
   category: "Auth Identity And Security"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # OAuth

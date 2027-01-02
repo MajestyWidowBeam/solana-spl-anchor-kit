@@ -4,7 +4,7 @@ description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `st
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # WebGL

@@ -1,15 +1,26 @@
-# solana-spl-anchor-kit — Workspace Agent Instructions
+# Solana Spl Anchor Kit — Agent & Contributor Guide
 
-## Step 1 — Mandatory Workspace Baseline Check
+## Overview
 
-Before generating, editing, or reviewing code in this workspace, run the bundled baseline verification script:
+This repository provides 12 domain-specific Agent Skills (`anchor`, `solana`, `rust`, `web3`, `crypto`, `security-kit`, `oauth`, `ci-cd-pipeline`, `webgpu`, `video-scene-detection`, `trpc-nextjs`, `webgl`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
-```console
-node skills/anchor/scripts/check-anchor.mjs --json
-```
+## Repository Structure
 
-If installed via `npx skills add MajestyWidowBeam/solana-spl-anchor-kit`, run:
+- `skills/<slug>/SKILL.md` — Frontmatter metadata, activation triggers, Step 1 workspace baseline check, and architecture rules.
+- `skills/<slug>/scripts/check-<slug>.mjs` — Read-only workspace configuration and source-tree diagnostic runner.
+- `skills/<slug>/references/architecture-rules.md` — Deep-dive architectural invariants.
+- `skills/<slug>/references/verification-checklist.md` — Pre-release verification gates.
+
+## Running Workspace Diagnostics (Step 1)
+
+Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
 node .agents/skills/anchor/scripts/check-anchor.mjs --json
+```
+
+When working directly inside this repository clone, run:
+
+```console
+node skills/anchor/scripts/check-anchor.mjs --json
 ```
