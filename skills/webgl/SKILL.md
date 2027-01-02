@@ -1,6 +1,6 @@
 ---
 name: webgl
-description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform Buffer Objects, hardware instancing via VAOs, linear-to-sRGB pipelines, and `webglcontextlost` resource recovery (run `node .agents/skills/webgl/scripts/check-webgl.mjs --json` first to inspect workspace baseline)"
+description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform Buffer Objects, hardware instancing via VAOs, linear-to-sRGB pipelines, and `webglcontextlost` resource recovery."
 license: MIT
 metadata:
   category: "Web 3d And Shaders"
@@ -11,15 +11,19 @@ metadata:
 
 Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform Buffer Objects, hardware instancing via VAOs, linear-to-sRGB pipelines, and `webglcontextlost` resource recovery.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-webgl.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@webgl -y && node .agents/skills/webgl/scripts/check-webgl.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/webgl/scripts/check-webgl.mjs`, `.cursor/skills/webgl/scripts/check-webgl.mjs`, or `.claude/skills/webgl/scripts/check-webgl.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/webgl/scripts/check-webgl.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/webgl/scripts/check-webgl.mjs --json` or `node .cursor/skills/webgl/scripts/check-webgl.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-webgl.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

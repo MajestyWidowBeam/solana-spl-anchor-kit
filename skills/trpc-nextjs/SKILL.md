@@ -1,6 +1,6 @@
 ---
 name: trpc-nextjs
-description: "Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration (run `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` first to inspect workspace baseline)"
+description: "Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration."
 license: MIT
 metadata:
   category: "Fullstack Typescript Web"
@@ -11,15 +11,19 @@ metadata:
 
 Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc-nextjs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@trpc-nextjs -y && node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, `.cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`, or `.claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` or `node .cursor/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-trpc-nextjs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

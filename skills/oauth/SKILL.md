@@ -1,6 +1,6 @@
 ---
 name: oauth
-description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation (run `node .agents/skills/oauth/scripts/check-oauth.mjs --json` first to inspect workspace baseline)"
+description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,15 +11,19 @@ metadata:
 
 Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-tokens rotation.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-oauth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@oauth -y && node .agents/skills/oauth/scripts/check-oauth.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/oauth/scripts/check-oauth.mjs`, `.cursor/skills/oauth/scripts/check-oauth.mjs`, or `.claude/skills/oauth/scripts/check-oauth.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/oauth/scripts/check-oauth.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/oauth/scripts/check-oauth.mjs --json` or `node .cursor/skills/oauth/scripts/check-oauth.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-oauth.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

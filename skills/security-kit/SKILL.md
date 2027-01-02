@@ -1,6 +1,6 @@
 ---
 name: security-kit
-description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows (run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows."
 license: MIT
 metadata:
   category: "Application Security & Hardening"
@@ -11,15 +11,19 @@ metadata:
 
 Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-security-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@security-kit -y && node .agents/skills/security-kit/scripts/check-security-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/security-kit/scripts/check-security-kit.mjs`, `.cursor/skills/security-kit/scripts/check-security-kit.mjs`, or `.claude/skills/security-kit/scripts/check-security-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/security-kit/scripts/check-security-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/security-kit/scripts/check-security-kit.mjs --json` or `node .cursor/skills/security-kit/scripts/check-security-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-security-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
