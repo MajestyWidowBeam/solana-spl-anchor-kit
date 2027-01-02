@@ -121,27 +121,27 @@ export type WorkspaceRouter = typeof workspaceRouter;
 
 ## tRPC Next.js Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing tRPC Next.js modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, `next.config.ts`, target `*.ts, *.tsx` files, and tRPC Next.js architectural gates (`superjsonAndZodErrorFormatter`, `authedProcedureMiddleware`, `tenantScopedZodProcedures`, `noUnvalidatedAnyProcedureInputHygiene`) before modifying files:
+When implementing, refactoring, or auditing tRPC Next.js modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, `next.config.ts`, target `*.ts, *.tsx` files, and tRPC Next.js architectural gates (`superjsonAndZodErrorFormatter`, `authedProcedureMiddleware`, `tenantScopedZodProcedures`, `noUnvalidatedAnyProcedureInputHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/trpc-nextjs` or `.claude/skills/trpc-nextjs`, run the corresponding `scripts/check-trpc-nextjs.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/trpc-nextjs`, `.claude/skills/trpc-nextjs`, `.windsurf/skills/trpc-nextjs`, or `skills/trpc-nextjs`, replace `.agents/skills/trpc-nextjs` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`trpcNextjsPackagesReady`, `targetFilesFound`, `superjsonAndZodErrorFormatter`, `authedProcedureMiddleware`, `tenantScopedZodProcedures`, `noUnvalidatedAnyProcedureInputHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`trpcNextjsPackagesReady`, `targetFilesFound`, `superjsonAndZodErrorFormatter`, `authedProcedureMiddleware`, `tenantScopedZodProcedures`, `noUnvalidatedAnyProcedureInputHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `trpcNextjsPackagesReady`, `targetFilesFound`, `superjsonAndZodErrorFormatter`, `authedProcedureMiddleware`, `tenantScopedZodProcedures`, or `noUnvalidatedAnyProcedureInputHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved tRPC Next.js manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect tRPC context creation, auth middleware, App Router `fetchRequestHandler` wiring, and `superjson` transformer parity before adding procedures. Run `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect tRPC context creation, auth middleware, App Router `fetchRequestHandler` wiring, and `superjson` transformer parity before adding procedures.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

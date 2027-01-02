@@ -44,7 +44,7 @@ Apply this skill when working on tasks involving:
 ### 2. Constant-Time Webhook Authentication & Replay Window Enforcement
 - Compute expected webhook signatures over `{timestamp}.{raw_body}` using `hmac.new(..., hashlib.sha256).hexdigest()` and compare exclusively with `hmac.compare_digest` to prevent timing side-channels.
 - Reject webhook deliveries whose Unix timestamp drifts outside a strict symmetric replay window (`+/- 300s`) and record processed delivery IDs to block replay inside that window.
-- Load signing keys solely from runtime secrets storage with dual-key rotation support so key rollovers occur with zero downtime and zero hardcoded literals.
+- Load signing keys solely from runtime secret storage with dual-key rotation support so key rollovers occur with zero downtime and zero hardcoded literals.
 
 ### 3. Reference Pattern (`src/security/webhook_ssrf_guard.py`)
 
@@ -70,7 +70,7 @@ def validate_egress_url(raw_url: str) -> tuple[str, list[str]]:
     parsed = urlparse(raw_url)
     if parsed.scheme != "https" or not parsed.hostname:
         raise SecurityViolationError("Only HTTPS URLs with an explicit hostname are permitted")
-    if parsed.username or parsed.passwords:
+    if parsed.username or parsed.password:
         raise SecurityViolationError("Embedded URL credentials are prohibited")
     port = parsed.port or 443
     if port not in ALLOWED_PORTS:
@@ -119,27 +119,27 @@ def verify_signed_webhook(
 
 ## Security Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Security Kit modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Security Kit architectural gates (`httpsPort443AndNoUserinfoValidation`, `dnsResolutionAndIsGlobalIpEnforcement`, `replayWindowAndConstantTimeWebhookHmac`, `noStringPrefixLoopbackOnlySsrfCheckHygiene`) before modifying files:
+When implementing, refactoring, or auditing Security Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Security Kit architectural gates (`httpsPort443AndNoUserinfoValidation`, `dnsResolutionAndIsGlobalIpEnforcement`, `replayWindowAndConstantTimeWebhookHmac`, `noStringPrefixLoopbackOnlySsrfCheckHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/security-kit/scripts/check-security-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/security-kit` or `.claude/skills/security-kit`, run the corresponding `scripts/check-security-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/security-kit`, `.claude/skills/security-kit`, `.windsurf/skills/security-kit`, or `skills/security-kit`, replace `.agents/skills/security-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`securityKitPyprojectReady`, `targetFilesFound`, `httpsPort443AndNoUserinfoValidation`, `dnsResolutionAndIsGlobalIpEnforcement`, `replayWindowAndConstantTimeWebhookHmac`, `noStringPrefixLoopbackOnlySsrfCheckHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`securityKitPyprojectReady`, `targetFilesFound`, `httpsPort443AndNoUserinfoValidation`, `dnsResolutionAndIsGlobalIpEnforcement`, `replayWindowAndConstantTimeWebhookHmac`, `noStringPrefixLoopbackOnlySsrfCheckHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `securityKitPyprojectReady`, `targetFilesFound`, `httpsPort443AndNoUserinfoValidation`, `dnsResolutionAndIsGlobalIpEnforcement`, `replayWindowAndConstantTimeWebhookHmac`, or `noStringPrefixLoopbackOnlySsrfCheckHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Security Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect outbound URL fetchers, redirect policies, DNS resolution paths, and inbound webhook signature checks before exposing network integrations. Run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect outbound URL fetchers, redirect policies, DNS resolution paths, and inbound webhook signature checks before exposing network integrations.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/security-kit/scripts/check-security-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

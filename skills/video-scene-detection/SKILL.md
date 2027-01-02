@@ -9,7 +9,7 @@ metadata:
 
 # Video Scene Detection
 
-Production video shot-boundary and scene-cut detection using streaming FFmpeg `select=gt(scene)` filters, rational `ffprobe` timebases, minimum shot-length debouncing, and bounded proc_runner hygiene.
+Production video shot-boundary and scene-cut detection using streaming FFmpeg `select=gt(scene)` filters, rational `ffprobe` timebases, minimum shot-length debouncing, and bounded subprocess hygiene.
 
 ## Quick Start
 
@@ -41,7 +41,7 @@ Apply this skill when working on tasks involving:
 - Query container duration and rational stream frame rate (`avg_frame_rate`) via `ffprobe -of json` before cutting so VFR/CFR assets and final trailing scenes map cleanly to exact timestamps.
 - Enforce a configurable `min_scene_sec` debounce window (e.g., 1.0-2.0 s) so camera flashes, strobe lights, and rapid dissolves never fragment a clip into unusable micro-shots.
 
-### 2. Safe proc_runner Execution, Timeouts & Deterministic Cutlist Contracts
+### 2. Safe Subprocess Execution, Timeouts & Deterministic Cutlist Contracts
 - Invoke `ffmpeg` and `ffprobe` strictly with argument lists (`shell=False`), `-nostdin`, and hard wall-clock timeouts so corrupt containers cannot hang worker threads.
 - Emit immutable scene intervals `[start_sec, end_sec)` with monotonic timestamps, explicit scene index, and confidence score so downstream clippers and thumbnailers stay idempotent.
 - Log non-zero FFmpeg exit codes with bounded trailing stderr lines instead of silently returning an empty cutlist on codec failures.
@@ -53,7 +53,7 @@ from __future__ import annotations
 
 import json
 import re
-import proc_runner
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -69,7 +69,7 @@ class SceneSegment:
 
 def probe_duration_seconds(video_path: Path, timeout_sec: float = 15.0) -> float:
     cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(video_path)]
-    proc = proc_runner.run(cmd, capture_output=True, text=True, check=False, timeout=timeout_sec)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=timeout_sec)
     if proc.returncode != 0:
         raise RuntimeError(f"ffprobe failed ({proc.returncode}): {proc.stderr[-300:]}")
     duration = float(json.loads(proc.stdout)["format"]["duration"])
@@ -95,7 +95,7 @@ def detect_scene_segments(
         "ffmpeg", "-nostdin", "-hide_banner", "-i", str(video_path),
         "-an", "-vf", vf, "-vsync", "vfr", "-f", "null", "-",
     ]
-    proc = proc_runner.run(cmd, capture_output=True, text=True, check=False, timeout=timeout_sec)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=timeout_sec)
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg scene scan failed ({proc.returncode}): {proc.stderr[-400:]}")
 
@@ -117,27 +117,27 @@ def detect_scene_segments(
 
 ## Video Scene Detection Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Video Scene Detection modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Video Scene Detection architectural gates (`ffprobeDurationAndThresholdValidation`, `streamingDownscaledShowinfoFilter`, `ptsTimeDebounceAndContiguousSegments`, `noShellTrueFfmpegSceneScanHygiene`) before modifying files:
+When implementing, refactoring, or auditing Video Scene Detection modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Video Scene Detection architectural gates (`ffprobeDurationAndThresholdValidation`, `streamingDownscaledShowinfoFilter`, `ptsTimeDebounceAndContiguousSegments`, `noShellTrueFfmpegSceneScanHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/video-scene-detection` or `.claude/skills/video-scene-detection`, run the corresponding `scripts/check-video-scene-detection.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/video-scene-detection`, `.claude/skills/video-scene-detection`, `.windsurf/skills/video-scene-detection`, or `skills/video-scene-detection`, replace `.agents/skills/video-scene-detection` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`videoScenePyprojectReady`, `targetFilesFound`, `ffprobeDurationAndThresholdValidation`, `streamingDownscaledShowinfoFilter`, `ptsTimeDebounceAndContiguousSegments`, `noShellTrueFfmpegSceneScanHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`videoScenePyprojectReady`, `targetFilesFound`, `ffprobeDurationAndThresholdValidation`, `streamingDownscaledShowinfoFilter`, `ptsTimeDebounceAndContiguousSegments`, `noShellTrueFfmpegSceneScanHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `videoScenePyprojectReady`, `targetFilesFound`, `ffprobeDurationAndThresholdValidation`, `streamingDownscaledShowinfoFilter`, `ptsTimeDebounceAndContiguousSegments`, or `noShellTrueFfmpegSceneScanHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Video Scene Detection manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect FFmpeg filtergraphs, `ffprobe` metadata parsing, threshold/debounce parameters, and proc_runner timeout limits before editing scene-detection code. Run `node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect FFmpeg filtergraphs, `ffprobe` metadata parsing, threshold/debounce parameters, and subprocess timeout limits before editing scene-detection code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

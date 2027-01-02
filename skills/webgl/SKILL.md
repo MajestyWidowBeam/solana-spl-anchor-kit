@@ -114,27 +114,27 @@ void main() {
 
 ## WebGL Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing WebGL modules, use the bundled read-only workspace inspector to inspect `shaders/instanced_lit_webgl2.glsl`, `package.json`, `tsconfig.json`, target `*.glsl, *.vert, *.frag` files, and WebGL architectural gates (`glslEs300AndStd140CameraBlock`, `instancedMat4VertexAttributes`, `acesTonemapAndGammaEncoding`, `noLegacyGlsl100VaryingOrAttributeHygiene`) before modifying files:
+When implementing, refactoring, or auditing WebGL modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `shaders/instanced_lit_webgl2.glsl`, `package.json`, `tsconfig.json`, target `*.glsl, *.vert, *.frag` files, and WebGL architectural gates (`glslEs300AndStd140CameraBlock`, `instancedMat4VertexAttributes`, `acesTonemapAndGammaEncoding`, `noLegacyGlsl100VaryingOrAttributeHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/webgl/scripts/check-webgl.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/webgl` or `.claude/skills/webgl`, run the corresponding `scripts/check-webgl.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/webgl`, `.claude/skills/webgl`, `.windsurf/skills/webgl`, or `skills/webgl`, replace `.agents/skills/webgl` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`webglShaderWorkspaceReady`, `targetFilesFound`, `glslEs300AndStd140CameraBlock`, `instancedMat4VertexAttributes`, `acesTonemapAndGammaEncoding`, `noLegacyGlsl100VaryingOrAttributeHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`webglShaderWorkspaceReady`, `targetFilesFound`, `glslEs300AndStd140CameraBlock`, `instancedMat4VertexAttributes`, `acesTonemapAndGammaEncoding`, `noLegacyGlsl100VaryingOrAttributeHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `webglShaderWorkspaceReady`, `targetFilesFound`, `glslEs300AndStd140CameraBlock`, `instancedMat4VertexAttributes`, `acesTonemapAndGammaEncoding`, or `noLegacyGlsl100VaryingOrAttributeHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved WebGL manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect WebGL2 shader `#version 300 es` precision qualifiers, `std140` UBO offsets, VAO instancing divisors, and context-loss listeners before editing draw code. Run `node .agents/skills/webgl/scripts/check-webgl.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/webgl/scripts/check-webgl.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect WebGL2 shader `#version 300 es` precision qualifiers, `std140` UBO offsets, VAO instancing divisors, and context-loss listeners before editing draw code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/webgl/scripts/check-webgl.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/webgl/scripts/check-webgl.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
