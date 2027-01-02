@@ -1,6 +1,6 @@
 ---
 name: oauth
-description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation."
+description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation. Includes bundled read-only workspace baseline inspector (`node .agents/skills/oauth/scripts/check-oauth.mjs --json`)."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,7 +11,7 @@ metadata:
 
 Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@oauth -y && node .agents/skills/oauth/scripts/check-oauth.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/oauth/scripts/check-oauth.mjs`, `.cursor/skills/oauth/scripts/check-oauth.mjs`, or `.claude/skills/oauth/scripts/check-oauth.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/oauth/scripts/check-oauth.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/oauth/scripts/check-oauth.mjs --json` (or `node .cursor/skills/oauth/scripts/check-oauth.mjs --json` / `node .claude/skills/oauth/scripts/check-oauth.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/oauth/scripts/check-oauth.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

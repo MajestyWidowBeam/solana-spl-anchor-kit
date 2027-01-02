@@ -1,6 +1,6 @@
 ---
 name: security-kit
-description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows."
+description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows. Includes bundled read-only workspace baseline inspector (`node .agents/skills/security-kit/scripts/check-security-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Application Security & Hardening"
@@ -11,7 +11,7 @@ metadata:
 
 Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@security-kit -y && node .agents/skills/security-kit/scripts/check-security-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/security-kit/scripts/check-security-kit.mjs`, `.cursor/skills/security-kit/scripts/check-security-kit.mjs`, or `.claude/skills/security-kit/scripts/check-security-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/security-kit/scripts/check-security-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --json` (or `node .cursor/skills/security-kit/scripts/check-security-kit.mjs --json` / `node .claude/skills/security-kit/scripts/check-security-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
