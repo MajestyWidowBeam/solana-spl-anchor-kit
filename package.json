@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (anchor, solana, rust, web3, crypto).",
+  "description": "Production AI coding agent skills and workspace verification rules (anchor, ci-cd-pipeline, crypto, oauth, rust).",
   "scripts": {
+    "postinstall": "node skills/anchor/scripts/check-anchor.mjs --json",
+    "prepare": "node skills/anchor/scripts/check-anchor.mjs --json",
     "check": "node skills/anchor/scripts/check-anchor.mjs --json",
     "check:strict": "node skills/anchor/scripts/check-anchor.mjs --strict",
     "test": "node skills/anchor/scripts/check-anchor.mjs --json"

@@ -4,22 +4,22 @@ description: "Production native Solana program engineering covering strict accou
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Solana
 
 Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-solana.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add MajestyWidowBeam/solana-spl-anchor-kit@solana -y && node .agents/skills/solana/scripts/check-solana.mjs --json
+node .agents/skills/solana/scripts/check-solana.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/solana/scripts/check-solana.mjs --json` (or `node .cursor/skills/solana/scripts/check-solana.mjs --json` / `node .claude/skills/solana/scripts/check-solana.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/solana/scripts/check-solana.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/solana`, `~/.claude/skills/solana`, `.cursor/skills/solana/scripts/check-solana.mjs`, or `.claude/skills/solana/scripts/check-solana.mjs`, execute `node "<skill-folder-path>/scripts/check-solana.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/solana/scripts/check-solana.mjs --strict` to verify all baseline gates pass before finalizing.
 
