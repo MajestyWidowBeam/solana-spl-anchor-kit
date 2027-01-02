@@ -1,6 +1,6 @@
 ---
 name: trpc-nextjs
-description: "Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration."
+description: "Production end-to-end type-safe API architecture with tRPC v11 and Next.js App Router covering per-request context factories, middleware auth/tenant guards, Zod schemas, and server hydration (run `node .agents/skills/trpc-nextjs/scripts/check-trpc-nextjs.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Fullstack Typescript Web"

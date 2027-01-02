@@ -1,6 +1,6 @@
 ---
 name: oauth
-description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation."
+description: "Production OAuth 2.1 and OpenID Connect authentication patterns covering mandatory PKCE (S256), constant-time CSRF state validation, RFC 9207 issuer checks, and refresh-token rotation (run `node .agents/skills/oauth/scripts/check-oauth.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Auth Identity And Security"

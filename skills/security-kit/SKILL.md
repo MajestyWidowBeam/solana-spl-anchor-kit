@@ -1,6 +1,6 @@
 ---
 name: security-kit
-description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows."
+description: "Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows (run `node .agents/skills/security-kit/scripts/check-security-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Application Security & Hardening"

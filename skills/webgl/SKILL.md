@@ -1,6 +1,6 @@
 ---
 name: webgl
-description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform Buffer Objects, hardware instancing via VAOs, linear-to-sRGB pipelines, and `webglcontextlost` resource recovery."
+description: "Production WebGL2 and GLSL ES 3.00 rendering patterns covering `std140` Uniform Buffer Objects, hardware instancing via VAOs, linear-to-sRGB pipelines, and `webglcontextlost` resource recovery (run `node .agents/skills/webgl/scripts/check-webgl.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web 3d And Shaders"

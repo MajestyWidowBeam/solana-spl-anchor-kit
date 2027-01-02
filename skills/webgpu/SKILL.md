@@ -1,6 +1,6 @@
 ---
 name: webgpu
-description: "Production WebGPU and WGSL compute/render pipeline patterns covering workgroup shared memory, uniform-control-flow barriers, 16-byte struct alignment, and device-loss recovery."
+description: "Production WebGPU and WGSL compute/render pipeline patterns covering workgroup shared memory, uniform-control-flow barriers, 16-byte struct alignment, and device-loss recovery (run `node .agents/skills/webgpu/scripts/check-webgpu.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web 3d And Shaders"

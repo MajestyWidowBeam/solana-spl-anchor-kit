@@ -1,6 +1,6 @@
 ---
 name: video-scene-detection
-description: "Production video shot-boundary and scene-cut detection using streaming FFmpeg `select=gt(scene)` filters, rational `ffprobe` timebases, minimum shot-length debouncing, and bounded subprocess hygiene."
+description: "Production video shot-boundary and scene-cut detection using streaming FFmpeg `select=gt(scene)` filters, rational `ffprobe` timebases, minimum shot-length debouncing, and bounded subprocess hygiene (run `node .agents/skills/video-scene-detection/scripts/check-video-scene-detection.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Video Analysis And Editing"
